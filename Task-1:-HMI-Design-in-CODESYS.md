@@ -2,25 +2,20 @@
 
 ### **2.1 Logic Circuit Design**
 
-We have three sensors to detect the water level in the tank:
-
-- **`B1`**: bottom sensor (low level)
-- **`B2`**: middle sensor (correct level)
-- **`B3`**: top sensor (high level)
-
-There are also **Start** and **Off** inputs (in some diagrams labeled `SystemStart` and `SystemOff`).
-
-We display output states with LEDs:
-
-- **`H1`**: **Fill level correct** (B1 & B2 active, but not B3)
-- **`H2`**: **Fill level too low** (only B1 is active)
-- **`H3`**: **Fill level too high** (B1, B2, and B3 are active)
-- **`H4`**: **Tank empty** (none of the sensors are active)
-- **`H5`**: **Error** (any combination that shouldn’t physically happen, e.g. B3 is on while B1 is off)
+- **Sensors**:
+    - `B1` (bottom sensor)
+    - `B2` (middle sensor)
+    - `B3` (top sensor)
+- **Outputs**:
+    - `H1`: Fill level correct (B1 & B2 on, B3 off)
+    - `H2`: Fill level too low (only B1 on)
+    - `H3`: Fill level too high (B1, B2, B3 all on)
+    - `H4`: Tank empty (all sensors off)
+    - `H5`: Error (any physically impossible combination, e.g., B3 on but B1 off)
 
 ### **2.2 Ladder Diagram**
 
-Below is a simplified version of our ladder logic (in textual form). In CODESYS, each rung is represented graphically:
+Below is a textual representation of the ladder logic:
 
 ```
 (* H1: correct level *)
@@ -36,28 +31,33 @@ Below is a simplified version of our ladder logic (in textual form). In CODESYS,
 |----[/ B1 ]---[/ B2 ]---[/ B3 ]----( H4 )
 
 (* H5: error states *)
-(* E.g. B3 = TRUE but B1 = FALSE => error *)
 |----[ B3 ]----[/ B1 ]------------( H5 )
 |----[ B3 ]----[/ B2 ]------------( H5 )
 |----[ B2 ]----[/ B1 ]------------( H5 )
 
 ```
 
-### **2.3 HMI Setup in CODESYS**
+### **2.3 HMI Setup and Configuration**
 
-1. **Variables**: Declared globally (e.g. `TankGVL`) or in your `PLC_PRG`. Example:
+1. **Variable Declarations**:
     
     ```pascal
     VAR_GLOBAL
-        B1, B2, B3 : BOOL;
-        H1, H2, H3, H4, H5 : BOOL;
+        B1 : BOOL;
+        B2 : BOOL;
+        B3 : BOOL;
+        H1 : BOOL;
+        H2 : BOOL;
+        H3 : BOOL;
+        H4 : BOOL;
+        H5 : BOOL;
     END_VAR
     
     ```
     
-2. **Visualization**:
-    - Created a new visualization screen named `Tank_HMI`.
-    - **Buttons** (Push Buttons) to toggle `B1`, `B2`, `B3`, or `SystemStart`/`SystemOff`.
-    - **LED indicators** or shapes (rectangles/ellipses) with dynamic colors linked to `H1`–`H5`.
-
-In many cases, CODESYS tries to load default SVG images for switches and lamps. If you get **warning messages** about failing to load images, you can use basic shapes with dynamic color properties instead.
+2. **HMI Elements**:
+    - **Push Buttons** (or toggles) for `B1`, `B2`, `B3`, and any system start/stop inputs.
+    - **LED Indicators** or shapes with dynamic color for each output (`H1` through `H5`).
+3. **Properties**:
+    - Buttons are linked to the sensor variables (`B1`, `B2`, `B3`), either as momentary or toggle inputs.
+    - Each indicator’s background color or visible property is tied to its corresponding output variable.
