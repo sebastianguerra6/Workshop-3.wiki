@@ -17,6 +17,9 @@ Example mapping for real hardware or the simulator:
 4. **Too High**: B1, B2, B3 all ON → `H3` ON.
 5. **Error Case**: For instance, B3 ON while B1 is OFF → `H5` ON.
 
+![image](https://github.com/user-attachments/assets/1892206f-1519-47c3-908c-0fbc6b85058a)
+
+
 
 
 
