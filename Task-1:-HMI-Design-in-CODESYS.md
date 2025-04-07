@@ -43,9 +43,6 @@ Below is a simplified version of our ladder logic (in textual form). In CODESYS,
 
 ```
 
-> Note: Your actual rungs might be slightly different or more detailed, especially if you have a SystemStart and SystemOff rung controlling the entire process.
-> 
-
 ### **2.3 HMI Setup in CODESYS**
 
 1. **Variables**: Declared globally (e.g. `TankGVL`) or in your `PLC_PRG`. Example:
