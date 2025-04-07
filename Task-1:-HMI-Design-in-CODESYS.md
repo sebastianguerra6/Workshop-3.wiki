@@ -17,43 +17,16 @@
 
 Below is a textual representation of the ladder logic:
 
-```
-(* H1: correct level *)
-|----[ B1 ]----[ B2 ]----[/ B3 ]----( H1 )
+![image](https://github.com/user-attachments/assets/6a87e951-052b-4458-9e79-65bae1faa633)
+![image](https://github.com/user-attachments/assets/fe453a41-83dc-43ee-9baa-173df7578381)
+![image](https://github.com/user-attachments/assets/b0e6f8e0-ec25-42aa-9deb-bbd7d6e9f0da)
 
-(* H2: too low *)
-|----[ B1 ]----[/ B2 ]----[/ B3 ]----( H2 )
-
-(* H3: too high *)
-|----[ B1 ]----[ B2 ]----[ B3 ]----( H3 )
-
-(* H4: tank empty *)
-|----[/ B1 ]---[/ B2 ]---[/ B3 ]----( H4 )
-
-(* H5: error states *)
-|----[ B3 ]----[/ B1 ]------------( H5 )
-|----[ B3 ]----[/ B2 ]------------( H5 )
-|----[ B2 ]----[/ B1 ]------------( H5 )
-
-```
 
 ### **2.3 HMI Setup and Configuration**
 
 1. **Variable Declarations**:
     
-    ```pascal
-    VAR_GLOBAL
-        B1 : BOOL;
-        B2 : BOOL;
-        B3 : BOOL;
-        H1 : BOOL;
-        H2 : BOOL;
-        H3 : BOOL;
-        H4 : BOOL;
-        H5 : BOOL;
-    END_VAR
-    
-    ```
+![image](https://github.com/user-attachments/assets/d4cb84cd-e455-4d2d-aab8-97e32817e942)
     
 2. **HMI Elements**:
     - **Push Buttons** (or toggles) for `B1`, `B2`, `B3`, and any system start/stop inputs.
